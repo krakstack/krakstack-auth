@@ -81,7 +81,7 @@
     "prepack": "bun run build"
   },
   "dependencies": {
-    "@better-auth/core": "1.7.6",
+    "@better-auth/core": "1.7.7",
     "libphonenumber-js": "^1.13.16"
   },
   "devDependencies": {
