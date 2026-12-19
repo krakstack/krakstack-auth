@@ -18,7 +18,7 @@ import {
 import { OrganizationSso, SsoSettingsError } from "./settings";
 
 const dnsLookup = vi.hoisted(() => vi.fn<() => Promise<string[][]>>());
-// oxlint-disable-next-line anti-slop/no-module-mocking -- The third-party verifier imports DNS directly and exposes no resolver injection; keep its challenge and verification logic real.
+// The verifier imports DNS directly. Mock the DNS boundary so its challenge verification still runs.
 vi.mock("node:dns/promises", () => ({ resolveTxt: dnsLookup }));
 
 describe("organization SSO trust boundaries", () => {
