@@ -54,7 +54,7 @@ const Model = Schema.Struct({
   organizations: OrganizationsResult,
   activeOrganization: ActiveOrganizationResult,
   invitations: InvitationsResult,
-  refreshedSession: Schema.optional(Schema.Number),
+  refreshedSession: Schema.optional(Schema.Finite),
 }).annotate({ identifier: "AuthProviderModel" });
 const Message = UiSchema.TaggedEnum({
   SessionChanged: { result: SessionResult },
@@ -63,10 +63,10 @@ const Message = UiSchema.TaggedEnum({
   ActiveOrganizationChanged: { result: ActiveOrganizationResult },
   InvitationsChanged: { result: InvitationsResult },
   RefreshSession: {},
-  RefreshSessionAndWait: { requestId: Schema.Number },
+  RefreshSessionAndWait: { requestId: Schema.Finite },
   SessionRefreshCompleted: {
     baseUrl: AuthProviderProps.fields.baseUrl,
-    requestId: Schema.Number,
+    requestId: Schema.Finite,
     result: SessionResult,
   },
 }).annotate({ identifier: "AuthProviderMessage" });
@@ -225,7 +225,7 @@ export class RefreshSessionAndWait extends Command.Service<RefreshSessionAndWait
   {
     args: {
       baseUrl: AuthProviderProps.fields.baseUrl,
-      requestId: Schema.Number,
+      requestId: Schema.Finite,
     },
     success: Message,
   },

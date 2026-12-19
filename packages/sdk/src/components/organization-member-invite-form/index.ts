@@ -61,7 +61,7 @@ const Model = Schema.Struct({
   role: InvitationRole,
   status: Status,
   roleOpen: Schema.Boolean,
-  version: Schema.Number,
+  version: Schema.Finite,
 }).annotate({ identifier: "OrganizationMemberInviteModel" });
 
 export const InvitationMessage = UiSchema.TaggedEnum({
@@ -110,9 +110,7 @@ export class SendOrganizationInvitation extends Command.Service<SendOrganization
       yield* Effect.sync(notifyAuthChange);
       return InvitationMessage.Completed({ sent: true });
     }).pipe(
-      Effect.catch(() =>
-        Effect.succeed(InvitationMessage.Completed({ sent: false })),
-      ),
+      Effect.orElseSucceed(() => InvitationMessage.Completed({ sent: false })),
     ),
   );
 }

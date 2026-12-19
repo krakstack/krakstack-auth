@@ -62,5 +62,5 @@ export const Model = Schema.Struct({
   failed: Schema.Boolean,
   confirmingRemoval: Schema.Boolean,
   sections: Schema.Record(SsoSection, Schema.optionalKey(Schema.Boolean)),
-  version: Schema.Number,
+  version: Schema.Finite,
 }).annotate({ identifier: "OrganizationSecuritySettingsModel" });

@@ -222,7 +222,7 @@ for (const renderer of ["react", "html"]) {
       page.getByRole("textbox", { name: `Email code ${index} of 6` });
     const reactInput = page.getByRole("textbox", { name: "Email code", exact: true });
     if (renderer === "html") {
-      for (const [index, digit] of [...code].entries()) {
+      for (const [index, digit] of code.split("").entries()) {
         await slot(index + 1).fill(digit);
       }
     } else {

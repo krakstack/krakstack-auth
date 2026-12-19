@@ -33,6 +33,7 @@ import type {
 } from "../../auth/schema.js";
 import { Effect, Option, Predicate, Schema } from "effect";
 import { AsyncResult } from "effect/reactivity";
+import { useInvitationTime } from "../invitation-expiration-react.js";
 import type { OrganizationLocale } from "../../schema.js";
 import { GetInvitationOrganizationProfile } from "./queries.js";
 import {
@@ -983,7 +984,7 @@ function UserInvitationsManager({
     null,
   );
   const [actionError, setActionError] = useState<string | null>(null);
-  const invitationNow = Date.now();
+  const invitationNow = useInvitationTime(invitations);
   const acceptInvitation = async (invitation: UserInvitationSummary) => {
     if (isInvitationExpired(invitation)) return;
 

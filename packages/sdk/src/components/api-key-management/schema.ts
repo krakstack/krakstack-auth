@@ -95,6 +95,6 @@ export const ApiKeyPanelModel = Schema.Struct({
   pending: Schema.Boolean,
   feedback: Schema.optional(Schema.Literals(["saved", "removed"])),
   issue: Schema.optional(Schema.Literal("delete")),
-  revision: Schema.Number,
+  revision: Schema.Finite,
 }).annotate({ identifier: "ApiKeyPanelModel" });
 export type ApiKeyPanelModel = typeof ApiKeyPanelModel.Type;

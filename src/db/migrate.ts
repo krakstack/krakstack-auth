@@ -10,6 +10,8 @@ import projectMcpMigration from "./migrations/0004_project_mcp";
 import ssoMigration from "./migrations/0005_sso";
 import ssoBuiltinVerificationMigration from "./migrations/0006_sso_builtin_verification";
 import projectOAuthMigration from "./migrations/0007_project_oauth";
+import projectOAuthStateCookieMigration from "./migrations/0008_project_oauth_state_cookie";
+import projectOAuthCallbackClaimMigration from "./migrations/0009_project_oauth_callback_claim";
 
 // Keep the already-persisted ID/name; replacing the implementation must not
 // rewrite an existing Effect ledger or reapply migration 1.
@@ -21,6 +23,8 @@ export const migrationLoader = PgMigrator.fromRecord({
   "5_sso": ssoMigration,
   "6_sso_builtin_verification": ssoBuiltinVerificationMigration,
   "7_project_oauth": projectOAuthMigration,
+  "8_project_oauth_state_cookie": projectOAuthStateCookieMigration,
+  "9_project_oauth_callback_claim": projectOAuthCallbackClaimMigration,
 });
 
 export const migrate = Effect.gen(function* () {

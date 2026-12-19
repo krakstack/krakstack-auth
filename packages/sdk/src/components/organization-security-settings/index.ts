@@ -117,7 +117,7 @@ export class WriteOrganizationSso extends Command.Service<WriteOrganizationSso>(
       })();
       yield* GetOrganizationSecurity.invalidate({ baseUrl, organizationId });
       return Message.Completed({ connection });
-    }).pipe(Effect.catch(() => Effect.succeed(Message.Failed()))),
+    }).pipe(Effect.orElseSucceed(() => Message.Failed())),
   );
 }
 

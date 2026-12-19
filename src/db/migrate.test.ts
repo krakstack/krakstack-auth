@@ -132,6 +132,8 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)(
               { migrationId: 5 },
               { migrationId: 6 },
               { migrationId: 7 },
+              { migrationId: 8 },
+              { migrationId: 9 },
             ]);
             yield* migrated`INSERT INTO "user" (id, name, email) VALUES ('automatic', 'Automatic', 'automatic@example.test')`;
             expect(
@@ -167,6 +169,8 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)(
               [5, "sso"],
               [6, "sso_builtin_verification"],
               [7, "project_oauth"],
+              [8, "project_oauth_state_cookie"],
+              [9, "project_oauth_callback_claim"],
             ]);
             yield* sql`INSERT INTO "user" (id, name, email) VALUES ('locale-default', 'Default', 'default@example.test')`;
             expect(
@@ -274,6 +278,8 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)(
               [5, "sso"],
               [6, "sso_builtin_verification"],
               [7, "project_oauth"],
+              [8, "project_oauth_state_cookie"],
+              [9, "project_oauth_callback_claim"],
             ]);
             expect(
               yield* sql`SELECT locale FROM "user" WHERE id = 'u'`,
@@ -417,6 +423,29 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)(
           }),
         ),
     );
+    it.effect("upgrades existing OAuth tables that lack callback state columns", () =>
+      withDatabase(
+        Effect.gen(function* () {
+          const sql = yield* SqlClient.SqlClient;
+          yield* migrate;
+          yield* sql`
+            ALTER TABLE project_oauth_flow
+            DROP COLUMN state_cookie_hash,
+            DROP COLUMN callback_claimed
+          `;
+          yield* sql`DELETE FROM effect_sql_migrations WHERE migration_id IN (8, 9)`;
+
+          expect(yield* migrate).toEqual([
+            [8, "project_oauth_state_cookie"],
+            [9, "project_oauth_callback_claim"],
+          ]);
+          expect(
+            yield* sql`SELECT state_cookie_hash, callback_claimed FROM project_oauth_flow`,
+          ).toEqual([]);
+          expect(yield* migrate).toEqual([]);
+        }),
+      ),
+    );
     it.effect("serializes concurrent fresh startup", () =>
       withDatabase(
         Effect.gen(function* () {
@@ -425,7 +454,7 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)(
           });
           expect(
             results.map((rows) => rows.length).sort((a, b) => a - b),
-          ).toEqual([0, 7]);
+          ).toEqual([0, 9]);
         }),
       ),
     );
@@ -442,6 +471,8 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)(
             [5, "sso"],
             [6, "sso_builtin_verification"],
             [7, "project_oauth"],
+            [8, "project_oauth_state_cookie"],
+            [9, "project_oauth_callback_claim"],
           ]);
         }),
       ),

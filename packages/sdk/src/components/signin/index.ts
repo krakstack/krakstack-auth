@@ -150,9 +150,9 @@ const Model = Schema.Struct({
   providerId: Schema.optional(Schema.String),
   pending: Schema.Boolean,
   issue: Schema.optional(Issue),
-  otpSentAt: Schema.optional(Schema.Number),
-  resendSeconds: Schema.Number,
-  codeRevision: Schema.Number,
+  otpSentAt: Schema.optional(Schema.Finite),
+  resendSeconds: Schema.Finite,
+  codeRevision: Schema.Finite,
   showCallbackError: Schema.Boolean,
   lastUsed: Schema.optional(Schema.String),
 }).annotate({ identifier: "SigninPageModel" });
@@ -169,8 +169,8 @@ export const SigninMessage = UiSchema.TaggedEnum({
   LastUsedLoaded: { method: Schema.optional(Schema.String) },
   Failed: { issue: Schema.optional(Issue) },
   Discovered: { providerId: Schema.optional(Schema.String) },
-  CodeSent: { sentAt: Schema.Number },
-  Ticked: { now: Schema.Number },
+  CodeSent: { sentAt: Schema.Finite },
+  Ticked: { now: Schema.Finite },
   Navigated: { href: Schema.String, authenticated: Schema.Boolean },
   AccountSignedOut: {},
 }).annotate({ identifier: "SigninPageMessage" });
@@ -218,7 +218,7 @@ export class RunSignin extends Command.Service<RunSignin>()("auth/RunSignin", {
     intent: SigninIntent,
     fields: Secrets,
     providerId: Schema.optional(Schema.String),
-    otpSentAt: Schema.optional(Schema.Number),
+    otpSentAt: Schema.optional(Schema.Finite),
   },
   success: SigninMessage,
 }) {
@@ -253,7 +253,7 @@ export class RunSignin extends Command.Service<RunSignin>()("auth/RunSignin", {
               Effect.map((result) =>
                 result._tag === "Some" ? result.value : null,
               ),
-              Effect.catch(() => Effect.succeed(null)),
+              Effect.orElseSucceed(() => null),
             );
           return SigninMessage.Discovered({
             providerId: connection?.providerId,

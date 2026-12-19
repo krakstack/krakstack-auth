@@ -2,6 +2,9 @@
   "$schema": "https://raw.githubusercontent.com/Effect-TS/tsgo/refs/heads/main/schema.json",
   "include": ["**/*.ts", "**/*.tsx"],
   "exclude": [
+    "node_modules",
+    "**/dist",
+    "tmp",
     "packages/sdk/src/**/*.test.ts",
     "packages/sdk/src/**/*.test.tsx"
   ],

@@ -223,7 +223,7 @@ export class SaveAdminOrganization extends Command.Service<SaveAdminOrganization
   static live = SaveAdminOrganization.toLayer(({ baseUrl, organizationId, fields }) =>
     saveOrganization(baseUrl, organizationId, Redacted.value(fields)).pipe(
       Effect.map((organization) => AdminOrganizationFormMessage.Saved({ organization })),
-      Effect.catch(() => Effect.succeed(AdminOrganizationFormMessage.SaveFailed())),
+      Effect.orElseSucceed(() => AdminOrganizationFormMessage.SaveFailed()),
     ),
   );
 }

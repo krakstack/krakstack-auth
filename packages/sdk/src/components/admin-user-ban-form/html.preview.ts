@@ -20,7 +20,7 @@ const Message = UiSchema.TaggedEnum({ Reset: {} }).annotate({
 export const Preview = Html.component({
   name: "AdminUserBanDocsPreview",
   props: Props,
-  model: Schema.Number,
+  model: Schema.Finite,
   message: Message,
   restore: false,
 }).make({

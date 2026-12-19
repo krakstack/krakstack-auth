@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Effect, Redacted } from "effect";
+import { Effect, Redacted, Schema } from "effect";
 import { Component } from "effect/ui";
 import { useId } from "react";
 import { Button } from "@/components/ui/button";
@@ -82,12 +82,14 @@ export const VerifyEmail = (props: VerifyEmailProps) => {
               event.currentTarget,
               native instanceof SubmitEvent ? native.submitter : undefined,
             );
+            const email = data.get("email");
+            const otp = data.get("otp");
             send(
               VerifyEmailMessage.Submitted({
                 action: data.get("action") === "resend" ? "resend" : "verify",
                 fields: Redacted.make({
-                  email: String(data.get("email") ?? ""),
-                  otp: String(data.get("otp") ?? ""),
+                  email: Schema.is(Schema.String)(email) ? email : "",
+                  otp: Schema.is(Schema.String)(otp) ? otp : "",
                 }),
               }),
             );

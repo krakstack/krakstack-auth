@@ -65,10 +65,11 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("Central Google sign-in", () => 
               body: JSON.stringify({ provider: "google", callbackURL: "/dashboard" }),
             }),
           );
-          expect(start?.status).toBe(200);
-          const projectCookie = start?.headers.getSetCookie()[0]?.split(";")[0] ?? "";
+          if (!start) throw new Error("Expected a response from Google sign-in");
+          expect(start.status).toBe(200);
+          const projectCookie = start.headers.getSetCookie()[0]?.split(";")[0] ?? "";
           expect(projectCookie).toMatch(/^__Host-krakstack-project-oauth=/);
-          const { url } = await start?.json();
+          const { url } = await start.json();
           const redirect = await handle(new Request(url));
           expect(redirect?.status).toBe(303);
           const location = new URL(redirect?.headers.get("location") ?? "");

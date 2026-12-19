@@ -144,10 +144,10 @@ export const OrganizationFormMessage = UiSchema.TaggedEnum({
   },
   ContactRowChanged: {
     group: OrganizationContactGroup,
-    row: Schema.optional(Schema.Number),
+    row: Schema.optional(Schema.Finite),
   },
-  SocialPlatformOpenChanged: { row: Schema.Number, open: Schema.Boolean },
-  SocialPlatformPicked: { row: Schema.Number, platform: SocialPlatform },
+  SocialPlatformOpenChanged: { row: Schema.Finite, open: Schema.Boolean },
+  SocialPlatformPicked: { row: Schema.Finite, platform: SocialPlatform },
   PhoneChanged: { row: Schema.Int, draft: ContactPhoneDraft },
   Submitted: { fields: OrganizationFormFields, locale: OrganizationFormLocale },
   Saved: { organization: OrganizationSummarySchema },
@@ -236,14 +236,14 @@ const Model = Schema.Struct({
   editingLocale: Schema.optional(OrganizationFormLocale),
   images: Schema.optional(OrganizationProfileImageDraft),
   saved: Schema.optional(OrganizationSummarySchema),
-  version: Schema.Number,
+  version: Schema.Finite,
   contacts: Schema.optional(
     Schema.Record(
       OrganizationContactGroup,
-      Schema.optionalKey(Schema.Array(Schema.Number)),
+      Schema.optionalKey(Schema.Array(Schema.Finite)),
     ),
   ),
-  openSocialPlatformRow: Schema.optional(Schema.Number),
+  openSocialPlatformRow: Schema.optional(Schema.Finite),
   phones: Schema.optional(Schema.Record(Schema.String, ContactPhoneDraft)),
   socialPlatforms: Schema.optional(
     Schema.Record(Schema.String, SocialPlatform),

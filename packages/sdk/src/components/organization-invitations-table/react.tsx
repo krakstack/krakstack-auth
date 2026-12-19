@@ -10,6 +10,7 @@ import { normalizeOrganizationRole } from "../../roles.js";
 import { DataTable } from "../appearance.js";
 import { resolveKrakstackAuthLocale } from "../auth-provider/index.js";
 import { useAuth } from "../auth-provider/react.js";
+import { useInvitationTime } from "../invitation-expiration-react.js";
 import { isInvitationExpired } from "../invitation-expiration.js";
 import { pendingInvitations } from "../organization-switcher/index.js";
 import { organizationSwitcherMessages } from "../organization-switcher/messages.js";
@@ -95,7 +96,7 @@ const InvitationList = ({
   const rows = pendingInvitations(
     AsyncResult.getOrElse(invitations, () => []),
   ).filter((invitation) => invitation.organizationId === organizationId);
-  const now = Date.now();
+  const now = useInvitationTime(rows);
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
   const columns: DataTableColDef<AuthInvitation>[] = [
     { field: "email", headerName: labels.organization_member_email },

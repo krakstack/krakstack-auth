@@ -142,8 +142,8 @@ export class RunOrganizationAction extends Command.Service<RunOrganizationAction
       yield* Effect.sync(notifyAuthChange);
       return { kind: action._tag, organization };
     }).pipe(
-      Effect.catch(() =>
-        Effect.succeed({ kind: action._tag, issue: "failed" } as const),
+      Effect.orElseSucceed(() =>
+        ({ kind: action._tag, issue: "failed" }) as const,
       ),
     ),
   );

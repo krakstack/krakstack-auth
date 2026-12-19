@@ -83,12 +83,15 @@ const ScopedAdminUsersTable = ({ input, scope, onSearchChange, onTotalChange }: 
   const m = adminUsersLabels(locale, input.messages);
   // Without a callback, a supplied query seeds local search instead.
   const controlledSearch = onSearchChange ? search : undefined;
+  const uncontrolledSeed = onSearchChange ? undefined : search;
+  const [previousSeed, setPreviousSeed] = useState(uncontrolledSeed);
   const [localSearch, setLocalSearch] = useState(
     () => search ?? initialAdminUsersSearch,
   );
-  useEffect(() => {
-    if (search && !onSearchChange) setLocalSearch(search);
-  }, [search, onSearchChange]);
+  if (uncontrolledSeed !== previousSeed) {
+    setPreviousSeed(uncontrolledSeed);
+    if (uncontrolledSeed) setLocalSearch(uncontrolledSeed);
+  }
   const currentSearch = controlledSearch ?? localSearch;
   const { model, queries, send } = React.useView(AdminUsersModel, { ...scope, search: currentSearch });
   const { users, total, loading, failed } = adminUsersResult(
@@ -210,7 +213,10 @@ export function useAdminUsersTotal(search: QueryType) {
   const baseUrl = auth?.baseUrl;
   const projectId = auth?.projectId;
   // A new component identity clears the old scope's snapshot before rendering.
-  const component = useMemo(makeAdminUsersModel, [baseUrl, projectId]);
+  const component = useMemo(
+    () => baseUrl || projectId ? makeAdminUsersModel() : AdminUsersModel,
+    [baseUrl, projectId],
+  );
   const { queries } = React.useView(component, { baseUrl, projectId, search });
   const result = queries?.users;
   return result && AsyncResult.isSuccess(result) ? result.value.meta.total : 0;

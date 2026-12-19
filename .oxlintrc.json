@@ -14,6 +14,7 @@
     ".pi/**",
     ".roo/**",
     ".windsurf/**",
+    "tmp/**",
     "src/components/ui/**"
   ],
   "categories": {
@@ -29,6 +30,12 @@
     "eslint/require-yield": "off"
   },
   "overrides": [
+    {
+      "files": ["packages/sdk/src/**/*.ts", "packages/sdk/src/**/*.tsx"],
+      "rules": {
+        "effecttsgo/any-unknown-in-error-context": "warn"
+      }
+    },
     {
       "files": [
         "**/*.test.ts",
